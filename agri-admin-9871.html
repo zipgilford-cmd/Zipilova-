@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADMIN - ZIPILOVA</title>
+<style>body{font-family:Arial;background:#f4f8f4;padding:15px} .box{max-width:700px;margin:auto;background:#fff;padding:18px;border-radius:15px;margin-bottom:15px}
+input,select,textarea{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-radius:8px}
+.btn{background:#25D366;color:#fff;padding:11px;border:none;border-radius:30px;width:100%;font-weight:bold;cursor:pointer}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px} .stat div{background:#eef6ff;padding:14px;border-radius:12px;text-align:center}
+.stat b{font-size:22px;color:#0a6b2e;display:block}
+table{width:100%;border-collapse:collapse;font-size:13px} th,td{border-bottom:1px solid #eee;padding:8px;text-align:left}
+.tabs{display:flex;gap:8px} .tabs button{flex:1;padding:10px;border-radius:10px;cursor:pointer} .tabs button.active{background:#0a6b2e;color:#fff}
+.item{display:flex;gap:10px;align-items:center;background:#f8f8f8;padding:10px;border-radius:10px;margin-bottom:8px}
+.item img{width:50px;height:50px;object-fit:cover;border-radius:8px}
+.file-label{display:block;background:#eef6ff;border:2px dashed #0a6b2e;padding:12px;text-align:center;border-radius:10px;cursor:pointer;font-weight:bold}
+</style></head><body>
+<div class="box" id="loginBox"><h2>🔒 DASHBOARD PRIVE - ZIPILOVA</h2><p>Ne partage pas ce lien. Mot de passe: agri123</p><input type="password" id="pass" placeholder="Mot de passe"><button class="btn" onclick="check()">Entrer</button><br><br><a href="index.html">← Site public</a></div>
+<div id="adminBox" style="display:none">
+<div class="box"><h2>📊 Dashboard - ZIPILOVA</h2>
+<div class="stat"><div><b id="totalVisits">0</b>Total Visites</div><div><b id="todayVisits">0</b>Aujourd'hui</div><div><b id="totalProducts">0</b>Produits</div></div>
+<p style="margin-top:12px"><b>🌍 Pays :</b> <span id="paysList">-</span></p>
+<p><b>🔥 Plus aimes :</b> <span id="topLikes">-</span></p>
+<p><b>⭐ Total avis :</b> <span id="totalAvis">0</span></p>
+<button class="btn" style="background:#000" onclick="exportCSV()">📥 Telecharger visites Excel</button></div>
+<div class="box"><h3>🕵️ Dernieres visites</h3><table><thead><tr><th>Date / Heure</th><th>Pays</th><th>Ville</th><th>Page</th></tr></thead><tbody id="visitTable"></tbody></table></div>
+<div class="box"><h3>⚙️ Gerer Produits & Formations</h3>
+<div class="tabs"><button id="tabP" class="active" onclick="showTab('p')">🛒 Produits</button><button id="tabF" onclick="showTab('f')">🎓 Formations</button></div>
+<div id="formP"><input id="pName" placeholder="Nom produit"><input id="pPrice" type="number" placeholder="Prix FCFA"><textarea id="pDesc" placeholder="Description"></textarea>
+<label class="file-label">📷 Photo<input type="file" id="pFile" accept="image/*" style="display:none" onchange="prev(this,'p')"></label><input id="pImg" placeholder="Ou lien photo"><select id="pDispo"><option>Disponible</option><option>Rupture</option></select><button class="btn" onclick="addP()">➕ Ajouter Produit</button></div>
+<div id="formF" style="display:none"><input id="fName" placeholder="Nom formation"><input id="fPrice" type="number" placeholder="Prix FCFA"><textarea id="fDesc" placeholder="Description"></textarea>
+<label class="file-label">📷 Photo<input type="file" id="fFile" accept="image/*" style="display:none" onchange="prev(this,'f')"></label><input id="fImg" placeholder="Ou lien photo"><select id="fDispo"><option>Disponible</option><option>Rupture</option></select><button class="btn" onclick="addF()">➕ Ajouter Formation</button></div>
+<hr><div id="list"></div><br><a href="index.html">Voir site public →</a></div></div>
+<script>
+const PASS="agri123";
+let products=JSON.parse(localStorage.getItem('zipilova_products_v2')||'[]');
+let formations=JSON.parse(localStorage.getItem('zipilova_formations_v2')||'[]');
+let tmpP="",tmpF="";
+function save(){localStorage.setItem('zipilova_products_v2',JSON.stringify(products));localStorage.setItem('zipilova_formations_v2',JSON.stringify(formations));}
+function check(){if(document.getElementById('pass').value===PASS){document.getElementById('loginBox').style.display='none';document.getElementById('adminBox').style.display='block';loadDashboard();render();}else alert("Mot de passe faux");}
+function loadDashboard(){let visits=JSON.parse(localStorage.getItem('zipilova_visits')||'[]');let total=localStorage.getItem('zipilova_total_visits')||visits.length;document.getElementById('totalVisits').textContent=total;let today=new Date().toLocaleDateString('fr-FR');document.getElementById('todayVisits').textContent=visits.filter(v=>v.date.includes(today)).length;document.getElementById('totalProducts').textContent=products.length;let pays={};visits.forEach(v=>{pays[v.pays]=(pays[v.pays]||0)+1;});document.getElementById('paysList').textContent=Object.entries(pays).map(([k,v])=>k+" ("+v+")").join(", ")||"Aucune visite";let likes=JSON.parse(localStorage.getItem('zipilova_likes')||'{}');document.getElementById('topLikes').textContent=Object.entries(likes).sort((a,b)=>b[1].like-a[1].like).slice(0,3).map(([k,v])=>k+" 👍"+v.like).join(" | ")||"Pas de votes";let avis=JSON.parse(localStorage.getItem('zipilova_avis')||'{}');document.getElementById('totalAvis').textContent=Object.values(avis).reduce((s,a)=>s+a.length,0);let last=[...visits].reverse().slice(0,50);document.getElementById('visitTable').innerHTML=last.map(v=>`<tr><td>${v.date} ${v.heure}</td><td>${v.pays}</td><td>${v.ville}</td><td>${v.page}</td></tr>`).join('')||"<tr><td colspan=4>Aucune visite</td></tr>";}
+function exportCSV(){let visits=JSON.parse(localStorage.getItem('zipilova_visits')||'[]');let csv="Date,Heure,Pays,Ville,Page\n"+visits.map(v=>`"${v.date}","${v.heure}","${v.pays}","${v.ville}","${v.page}"`).join("\n");let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='visites.csv';a.click();}
+function prev(inp,type){let r=new FileReader();r.onload=e=>{if(type==='p')tmpP=e.target.result;else tmpF=e.target.result;};r.readAsDataURL(inp.files[0]);}
+function showTab(t){document.getElementById('formP').style.display=t==='p'?'block':'none';document.getElementById('formF').style.display=t==='f'?'block':'none';document.getElementById('tabP').classList.toggle('active',t==='p');document.getElementById('tabF').classList.toggle('active',t==='f');render();}
+function render(){let tab=document.getElementById('tabP').classList.contains('active')?'p':'f';let l=document.getElementById('list');l.innerHTML="";if(tab==='p')products.forEach((p,i)=>l.innerHTML+=`<div class="item"><img src="${p.img}"><div style="flex:1"><b>${p.name}</b><br>${p.price} FCFA - ${p.dispo}</div><button onclick="togP(${i})">🔄</button><button onclick="delP(${i})">🗑️</button></div>`);else formations.forEach((f,i)=>l.innerHTML+=`<div class="item"><img src="${f.img}"><div style="flex:1"><b>${f.name}</b><br>${f.price} FCFA - ${f.dispo}</div><button onclick="togF(${i})">🔄</button><button onclick="delF(${i})">🗑️</button></div>`);}
+function addP(){let n=document.getElementById('pName').value,p=document.getElementById('pPrice').value;if(!n||!p)return alert("Nom + prix");products.push({name:n,price:p,img:tmpP||document.getElementById('pImg').value||"https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=600",desc:document.getElementById('pDesc').value,dispo:document.getElementById('pDispo').value});save();render();loadDashboard();alert("Produit ajoute");}
+function addF(){let n=document.getElementById('fName').value,p=document.getElementById('fPrice').value;if(!n||!p)return alert("Nom + prix");formations.push({name:n,price:p,img:tmpF||document.getElementById('fImg').value||"https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=600",desc:document.getElementById('fDesc').value,dispo:document.getElementById('fDispo').value});save();render();loadDashboard();alert("Formation ajoutee");}
+function togP(i){products[i].dispo=products[i].dispo==="Disponible"?"Rupture":"Disponible";save();render();}
+function togF(i){formations[i].dispo=formations[i].dispo==="Disponible"?"Rupture":"Disponible";save();render();}
+function delP(i){if(confirm("Supprimer ?")){products.splice(i,1);save();render();}}
+function delF(i){if(confirm("Supprimer ?")){formations.splice(i,1);save();render();}}
+</script></body></html>
