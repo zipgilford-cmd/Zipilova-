@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZIPILOVA - Produits Agricoles & Formations | Togo</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box} body{font-family:Arial,sans-serif;background:#f6f9f6;color:#222}
+header{background:#0a6b2e;color:#fff;padding:16px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{font-size:26px;letter-spacing:1px} header p{font-size:13px;opacity:.9}
+.hero{background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1200') center/cover;color:#fff;text-align:center;padding:45px 15px}
+.hero h2{font-size:28px;margin-bottom:8px} .hero p{margin-bottom:16px}
+.btn{display:inline-block;background:#25D366;color:#fff;padding:12px 22px;border-radius:30px;text-decoration:none;font-weight:bold;margin:4px}
+.btn2{background:#fff;color:#0a6b2e}
+.search{max-width:800px;margin:15px auto;padding:0 12px} .search input{width:100%;padding:13px;border-radius:30px;border:1px solid #ddd;font-size:15px}
+.tabs{display:flex;gap:8px;justify-content:center;padding:0 12px} .tabs button{flex:1;max-width:200px;padding:11px;border:none;border-radius:20px;background:#e8f5e9;font-weight:bold;cursor:pointer} .tabs button.active{background:#0a6b2e;color:#fff}
+.grid{max-width:1000px;margin:15px auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;padding:0 12px}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08);padding-bottom:10px} .card img{width:100%;height:140px;object-fit:cover}
+.card h3{font-size:15px;padding:8px 10px 2px} .card p{font-size:12px;color:#666;padding:0 10px} .price{color:#0a6b2e;font-weight:bold;padding:4px 10px} .badge{display:inline-block;background:#e8f5e9;color:#0a6b2e;font-size:11px;padding:3px 8px;border-radius:20px;margin:4px 10px}
+.actions{display:flex;gap:6px;padding:6px 10px} .actions button{flex:1;padding:8px;border-radius:20px;border:1px solid #ddd;background:#f8f8f8;cursor:pointer}
+.actions .buy{background:#25D366;color:#fff;border:none;font-weight:bold}
+.section{max-width:800px;margin:20px auto;background:#fff;border-radius:14px;padding:18px} .section h2{margin-bottom:10px}
+input,textarea,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:10px}
+.send{background:#0a6b2e;color:#fff;border:none;padding:12px;border-radius:30px;width:100%;font-weight:bold;cursor:pointer}
+.avis{background:#f8f8f8;padding:10px;border-radius:10px;margin-bottom:8px;font-size:13px}
+footer{background:#111;color:#ccc;text-align:center;padding:20px;font-size:13px} footer a{color:#25D366;text-decoration:none}
+.float{position:fixed;bottom:18px;right:18px;background:#25D366;color:#fff;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;box-shadow:0 4px 15px rgba(0,0,0,.3);z-index:99}
+</style></head><body>
+<header><h1>🌱 ZIPILOVA</h1><p>Produits Agricoles • Formations • Togo - Kara</p></header>
+<div class="hero"><h2>Du champ à votre table 🍅</h2><p>Produits frais, formations pratiques, livraison rapide à Kara et partout au Togo.</p>
+<a class="btn" href="https://wa.me/22898717805?text=Bonjour%20ZIPILOVA%20!%20Je%20veux%20commander">📱 Commander sur WhatsApp</a>
+<a class="btn btn2" href="#produits">Voir les produits ↓</a></div>
+<div class="search"><input id="search" oninput="render()" placeholder="🔍 Rechercher un produit, une formation... ex: tomate, poulet, formation"></div>
+<div class="tabs"><button id="tabP" class="active" onclick="showTab('p')">🛒 Produits</button><button id="tabF" onclick="showTab('f')">🎓 Formations</button></div>
+<div class="grid" id="grid"></div>
+<div class="section" id="produits"><h2>📦 Comment commander ?</h2><p>1. Choisissez un produit ci-dessus<br>2. Touchez <b>Commander</b> → ça ouvre WhatsApp<br>3. Envoyez le message, on vous répond vite.<br><br><b>Livraison :</b> Kara, Sokodé, Lomé et partout au Togo. Paiement à la livraison, Flooz / TMoney.</p></div>
+<div class="section"><h2>⭐ Avis de nos clients</h2><div id="avisList"></div><input id="avisNom" placeholder="Votre nom"><textarea id="avisTxt" placeholder="Votre avis sur ZIPILOVA..."></textarea><button class="send" onclick="addAvis()">Publier mon avis</button></div>
+<div class="section"><h2>📞 Nous contacter</h2><p><b>WhatsApp :</b> +228 98 71 78 05<br><b>Ville :</b> Kara, Togo<br><b>Horaires :</b> Lun - Sam, 07h - 19h</p><br><a class="btn" href="https://wa.me/22898717805?text=Bonjour%20ZIPILOVA">💬 Discuter sur WhatsApp</a></div>
+<footer><b>ZIPILOVA</b> © 2026 - Tous droits réservés<br><a href="https://wa.me/22898717805">WhatsApp : +228 98 71 78 05</a> • Kara, Togo</footer>
+<a class="float" href="https://wa.me/22898717805">💬</a>
+<script>
+let defaultP=[
+{name:"Tomates Fraîches",price:1500,img:"https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=600",desc:"Tomates fraîches du jardin, 1kg",dispo:"Disponible"},
+{name:"Poulets de Chair",price:3500,img:"https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=600",desc:"Poulet élevé localement, 1 pièce",dispo:"Disponible"},
+{name:"Maïs Jaune",price:800,img:"https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=600",desc:"Maïs sec qualité, 1kg",dispo:"Disponible"},
+{name:"Oeufs Frais (Plateau)",price:2500,img:"https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=600",desc:"Plateau de 30 oeufs",dispo:"Disponible"},
+{name:"Igname",price:2000,img:"https://images.unsplash.com/photo-1596097635121-14b63b7a0c19?w=600",desc:"Igname fraîche, 1 tas",dispo:"Disponible"},
+{name:"Piment Rouge",price:1000,img:"https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=600",desc:"Piment frais, 1kg",dispo:"Disponible"}
+];
+let defaultF=[
+{name:"Formation Aviculture",price:15000,img:"https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=600",desc:"Apprendre à élever poulets et gérer son poulailler. 2 jours.",dispo:"Disponible"},
+{name:"Formation Maraîchage",price:12000,img:"https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=600",desc:"Cultiver tomates, oignons, choux. 2 jours.",dispo:"Disponible"},
+{name:"Formation Pisciculture",price:20000,img:"https://images.unsplash.com/photo-1535591273668-578e31182c4f?w=600",desc:"Élevage de poissons, installation bassin. 3 jours.",dispo:"Disponible"}
+];
+if(!localStorage.getItem('zipilova_products_v2')) localStorage.setItem('zipilova_products_v2',JSON.stringify(defaultP));
+if(!localStorage.getItem('zipilova_formations_v2')) localStorage.setItem('zipilova_formations_v2',JSON.stringify(defaultF));
+let products=JSON.parse(localStorage.getItem('zipilova_products_v2')||'[]');
+let formations=JSON.parse(localStorage.getItem('zipilova_formations_v2')||'[]');
+let likes=JSON.parse(localStorage.getItem('zipilova_likes')||'{}');
+let avis=JSON.parse(localStorage.getItem('zipilova_avis')||'{}');
+let curTab='p';
+function showTab(t){curTab=t;document.getElementById('tabP').classList.toggle('active',t==='p');document.getElementById('tabF').classList.toggle('active',t==='f');render();}
+function render(){
+let q=(document.getElementById('search').value||'').toLowerCase();
+let list=curTab==='p'?products:formations;
+let g=document.getElementById('grid');g.innerHTML='';
+list.forEach((it,idx)=>{
+if(q && !it.name.toLowerCase().includes(q) && !(it.desc||'').toLowerCase().includes(q)) return;
+let key=curTab+idx; let lk=likes[key]||{like:0,dislike:0};
